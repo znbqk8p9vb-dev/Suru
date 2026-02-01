@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Surprise</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pacifico', cursive;
+    background: #ffe6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .envelope {
+    width: 300px;
+    height: 200px;
+    background: #ff4d4d;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+  }
+
+  .envelope.opened {
+    transform: rotateX(180deg);
+  }
+
+  .flap {
+    position: absolute;
+    width: 300px;
+    height: 100px;
+    background: #ff1a1a;
+    top: 0;
+    left: 0;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transform-origin: bottom;
+    transition: transform 1s ease;
+  }
+
+  .envelope.opened .flap {
+    transform: rotateX(-180deg);
+  }
+
+  .letter {
+    position: absolute;
+    width: 280px;
+    height: 180px;
+    background: #fff0f0;
+    top: 10px;
+    left: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s, transform 1s;
+    text-align: center;
+    color: #b30000;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .envelope.opened .letter {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .options {
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .envelope.opened .options {
+    opacity: 1;
+  }
+
+  button {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 20px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #ff1a1a;
+  }
+
+  .response {
+    margin-top: 20px;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .response.show {
+    opacity: 1;
+  }
+
+  .hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: float 4s infinite ease-in-out;
+  }
+
+  .heart:before,
+  .heart:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+
+  .heart:before {
+    top: -10px;
+    left: 0;
+  }
+
+  .heart:after {
+    left: 10px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    50% { transform: translateY(-50px) rotate(-45deg); opacity: 0.7; }
+    100% { transform: translateY(-100px) rotate(-45deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="letter">
+    <p>Dear Love, 💌<br>
+    You make my world brighter every day.<br>
+    Will you be my Valentine?</p>
+    <div class="options">
+      <button onclick="choose('yes')">Yes ❤️</button>
+      <button onclick="choose('no')">No 💔</button>
+    </div>
+    <div class="response" id="response"></div>
+  </div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const response = document.getElementById('response');
+
+  // Open envelope when clicked
+  envelope.addEventListener('click', () => {
+    envelope.classList.add('opened');
+  });
+
+  function choose(answer) {
+    if(answer === 'yes') {
+      response.innerHTML = "Yay! I'm so happy 😍 I love you!";
+    } else {
+      response.innerHTML = "Oh, that's okay 💖 I'll still love you!";
+    }
+    response.classList.add('show');
+  }
+
+  // Hearts animation
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+    heart.style.width = 10 + Math.random() * 20 + 'px';
+    heart.style.height = heart.style.width;
+    document.getElementById('hearts').appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
